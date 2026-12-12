@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowDownRight, ArrowUpRight, Braces, Code2, Clapperboard,
-  Database, Figma, Mail, Menu, Monitor, Phone, Sparkles, X
+  Database, Figma, Mail, Menu, Monitor, Phone, Sparkles, X, MessageCircle, Download
 } from 'lucide-react';
 
 const skills = [
@@ -22,6 +22,25 @@ const services = [
 function App() {
   const [workPage, setWorkPage] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const elements = document.querySelectorAll('.reveal');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      elements.forEach((element) => element.classList.add('is-visible'));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -45px 0px' });
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, [workPage]);
 
   const goHome = () => {
     setWorkPage(false);
@@ -60,7 +79,7 @@ function App() {
             <ArrowDownRight size={16} /> Back to portfolio
           </button>
           <div className="section-label"><span>04</span> PROJECT SHOWCASE</div>
-          <div className="work-empty-content">
+          <div className="work-empty-content reveal">
             <span className="work-empty-mark"><Code2 size={34} /></span>
             <p className="eyebrow">A SPACE FOR WHAT’S NEXT</p>
             <h1>No completed<br /><em>projects yet.</em></h1>
@@ -82,6 +101,7 @@ function App() {
               </p>
               <div className="hero-actions">
                 <button className="button button-primary" onClick={openWork}>Explore my work <ArrowDownRight size={17} /></button>
+                <a className="button button-outline" href="/Peculiar_Ogungbade_Entry_Level_CV.pdf" download>Download CV <Download size={16} /></a>
                 <a className="text-link" href="#contact">Get in touch <ArrowUpRight size={16} /></a>
               </div>
             </div>
@@ -96,7 +116,7 @@ function App() {
             <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span className="scroll-line" /><span>01 / 05</span></div>
           </section>
 
-          <section className="about section-wrap section-block" id="about">
+          <section className="about section-wrap section-block reveal" id="about">
             <div className="section-label"><span>01</span> ABOUT</div>
             <div className="about-grid">
               <h2>Curiosity-led.<br /><em>Detail-driven.</em></h2>
@@ -113,14 +133,14 @@ function App() {
             </div>
           </section>
 
-          <section className="skills-section section-block" id="skills">
+          <section className="skills-section section-block reveal" id="skills">
             <div className="section-wrap">
               <div className="section-label"><span>02</span> TOOLKIT</div>
               <div className="section-heading-row">
                 <h2>Skills &amp; <em>tools.</em></h2>
                 <p>A growing toolkit for turning ideas into digital experiences.</p>
               </div>
-              <div className="skill-layout">
+              <div className="skill-layout reveal">
                 <div className="skill-feature">
                   <Braces size={31} /><span>01 / TECHNICAL</span>
                   <h3>Code with<br />purpose.</h3>
@@ -134,10 +154,18 @@ function App() {
                   ))}
                 </div>
               </div>
+              <div className="technology-stack reveal">
+                <div className="technology-heading"><span>TECHNOLOGY STACK</span><p>Tools I use and continue to develop with.</p></div>
+                <div className="technology-tags">
+                  {['HTML5', 'CSS3', 'JavaScript', 'Python', 'MySQL', 'React', 'TypeScript', 'Vite'].map((technology) => (
+                    <span className="technology-tag" key={technology}>{technology}</span>
+                  ))}
+                </div>
+              </div>
             </div>
           </section>
 
-          <section className="section-wrap section-block" id="services">
+          <section className="section-wrap section-block reveal" id="services">
             <div className="section-label"><span>03</span> WHAT I DO</div>
             <div className="section-heading-row">
               <h2>Creative thinking.<br /><em>Practical execution.</em></h2>
@@ -146,7 +174,7 @@ function App() {
             <div className="service-grid">
               {services.map((service, index) => {
                 const Icon = service.icon;
-                return <article className="service-card" key={service.title}>
+                return <article className="service-card reveal" key={service.title}>
                   <div className="service-top"><span>0{index + 1}</span><Icon size={23} /></div>
                   <h3>{service.title}</h3><p>{service.text}</p><ArrowUpRight className="service-arrow" size={18} />
                 </article>;
@@ -154,18 +182,21 @@ function App() {
             </div>
           </section>
 
-          <section className="contact-section section-wrap section-block" id="contact">
+          <section className="contact-section section-wrap section-block reveal" id="contact">
             <div className="section-label"><span>05</span> CONTACT</div>
             <div className="contact-content">
               <p className="eyebrow">HAVE A PROJECT IN MIND?</p>
               <h2>Let’s make<br /><em>something matter.</em></h2>
               <p className="contact-copy">Open to learning opportunities, collaborations, internships and interesting projects.</p>
-              <a className="button button-primary contact-button" href="mailto:peculiarogungbade03@gmail.com">Start a conversation <ArrowUpRight size={17} /></a>
+              <div className="contact-choices">
+                <a className="button button-primary contact-button" href="https://wa.me/2348155723437" target="_blank" rel="noreferrer"><MessageCircle size={17} /> WhatsApp <ArrowUpRight size={17} /></a>
+                <a className="button button-outline contact-button" href="mailto:peculiarogungbade03@gmail.com"><Mail size={17} /> Gmail <ArrowUpRight size={17} /></a>
+              </div>
             </div>
             <div className="contact-bottom">
               <span>PECULIAR OGUNGBADE</span><span>IBADAN, NIGERIA</span>
-              <a href="mailto:peculiarogungbade03@gmail.com"><Mail size={15} /> EMAIL</a>
-              <a href="tel:+2348155723437"><Phone size={15} /> +234 815 572 3437</a>
+              <a href="https://wa.me/2348155723437" target="_blank" rel="noreferrer"><MessageCircle size={15} /> WHATSAPP</a>
+              <a href="mailto:peculiarogungbade03@gmail.com"><Mail size={15} /> GMAIL</a>
             </div>
           </section>
         </main>
