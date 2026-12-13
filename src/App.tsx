@@ -74,20 +74,33 @@ function App() {
       </header>
 
       {workPage ? (
-        <main className="work-empty-page section-wrap">
+        <main className="work-page section-wrap">
           <button className="text-link work-back" onClick={goHome}>
             <ArrowDownRight size={16} /> Back to portfolio
           </button>
           <div className="section-label"><span>04</span> PROJECT SHOWCASE</div>
-          <div className="work-empty-content reveal">
-            <span className="work-empty-mark"><Code2 size={34} /></span>
-            <p className="eyebrow">A SPACE FOR WHAT’S NEXT</p>
-            <h1>No completed<br /><em>projects yet.</em></h1>
-            <p className="work-empty-copy">
-              There are no completed projects to showcase for now. This page will be updated as soon as a project is completed.
-            </p>
-            <span className="work-empty-status"><span className="status-dot" /> PORTFOLIO IN PROGRESS</span>
+          <div className="work-intro reveal">
+            <p className="eyebrow">SELECTED COLLABORATION</p>
+            <h1>Built together.<br /><em>Made to move.</em></h1>
+            <p className="work-intro-copy">A look at a collaborative frontend project I contributed to as part of a development team.</p>
           </div>
+          <article className="project-card reveal">
+            <a className="project-preview" href="https://gym-management-client-react-main.vercel.app/" target="_blank" rel="noreferrer" aria-label="Open LeadCityGym live project">
+              <img src="/leadcitygym-preview.jpg" alt="LeadCityGym website homepage preview" />
+              <span className="project-preview-label">LIVE PROJECT <ArrowUpRight size={15} /></span>
+            </a>
+            <div className="project-details">
+              <div className="project-meta"><span>TEAM PROJECT</span><span>FRONTEND DEVELOPMENT</span></div>
+              <h2>Gym Membership<br /><em>Management System.</em></h2>
+              <p className="project-description">Collaborated with other frontend developers on the client-side interface for a gym membership management system. Contributed to the shared frontend development process and the overall user experience.</p>
+              <div className="project-role"><span>MY ROLE</span><strong>Frontend Developer · Team Contributor</strong></div>
+              <div className="project-tech"><span>REACT</span><span>TYPESCRIPT</span><span>VITE</span><span>MATERIAL UI</span></div>
+              <div className="project-actions">
+                <a className="button button-primary" href="https://gym-management-client-react-main.vercel.app/" target="_blank" rel="noreferrer">View live project <ArrowUpRight size={16} /></a>
+                <a className="button button-outline" href="https://github.com/tycoontee/gym-management-client-react-main" target="_blank" rel="noreferrer">View GitHub <ArrowUpRight size={16} /></a>
+              </div>
+            </div>
+          </article>
         </main>
       ) : (
         <main>
