@@ -74,30 +74,38 @@ function App() {
       </header>
 
       {workPage ? (
-        <main className="work-page section-wrap">
+        <main className="work-empty-page section-wrap">
           <button className="text-link work-back" onClick={goHome}>
             <ArrowDownRight size={16} /> Back to portfolio
           </button>
           <div className="section-label"><span>04</span> PROJECT SHOWCASE</div>
           <div className="work-intro reveal">
             <p className="eyebrow">SELECTED COLLABORATION</p>
-            <h1>Built together.<br /><em>Made to move.</em></h1>
-            <p className="work-intro-copy">A look at a collaborative frontend project I contributed to as part of a development team.</p>
+            <h1>Work in<br /><em>progress.</em></h1>
+            <p className="work-empty-copy">A selection of projects I have contributed to through learning, experimentation and teamwork.</p>
           </div>
           <article className="project-card reveal">
-            <a className="project-preview" href="https://gym-management-client-react-main.vercel.app/" target="_blank" rel="noreferrer" aria-label="Open LeadCityGym live project">
-              <img src="/leadcitygym-preview.jpg" alt="LeadCityGym website homepage preview" />
-              <span className="project-preview-label">LIVE PROJECT <ArrowUpRight size={15} /></span>
-            </a>
+            <div className="project-visual" aria-hidden="true">
+              <div className="project-visual-grid" />
+              <div className="project-dashboard">
+                <div className="dashboard-topline"><span /><span /><span /></div>
+                <div className="dashboard-title">MEMBER OVERVIEW</div>
+                <div className="dashboard-stats"><i /><i /><i /></div>
+                <div className="dashboard-chart"><b /><b /><b /><b /><b /><b /><b /></div>
+                <div className="dashboard-caption">GYM MANAGEMENT / CLIENT APP</div>
+              </div>
+              <span className="project-visual-index">PROJECT 01 / TEAM BUILD</span>
+            </div>
             <div className="project-details">
               <div className="project-meta"><span>TEAM PROJECT</span><span>FRONTEND DEVELOPMENT</span></div>
-              <h2>Gym Membership<br /><em>Management System.</em></h2>
-              <p className="project-description">Collaborated with other frontend developers on the client-side interface for a gym membership management system. Contributed to the shared frontend development process and the overall user experience.</p>
-              <div className="project-role"><span>MY ROLE</span><strong>Frontend Developer · Team Contributor</strong></div>
-              <div className="project-tech"><span>REACT</span><span>TYPESCRIPT</span><span>VITE</span><span>MATERIAL UI</span></div>
+              <h2>Gym Membership<br /><em>Management System</em></h2>
+              <p className="project-description">Collaborated with a team of frontend developers to build the client-side interface for a gym management application. Contributed to the shared codebase and overall user interface development.</p>
+              <div className="project-tags">
+                {['React', 'TypeScript', 'Vite', 'Material UI', 'React Query', 'Axios'].map((technology) => <span key={technology}>{technology}</span>)}
+              </div>
               <div className="project-actions">
-                <a className="button button-primary" href="https://gym-management-client-react-main.vercel.app/" target="_blank" rel="noreferrer">View live project <ArrowUpRight size={16} /></a>
-                <a className="button button-outline" href="https://github.com/tycoontee/gym-management-client-react-main" target="_blank" rel="noreferrer">View GitHub <ArrowUpRight size={16} /></a>
+                <a className="button button-primary" href="https://github.com/tycoontee/gym-management-client-react-main" target="_blank" rel="noreferrer">View GitHub <ArrowUpRight size={16} /></a>
+                <span className="project-role">MY ROLE · FRONTEND TEAM CONTRIBUTOR</span>
               </div>
             </div>
           </article>
@@ -108,7 +116,7 @@ function App() {
             <div className="hero-copy">
               <div className="eyebrow"><span className="status-dot" /> AVAILABLE FOR OPPORTUNITIES</div>
               <p className="hero-kicker">PORTFOLIO / 2026</p>
-              <h1>Building for<br /><em>the digital</em> world<span className="accent-dot">.</span></h1>
+              <h1>Building for<br /><em>the digital</em> <span className="hero-world">world</span><span className="accent-dot">.</span></h1>
               <p className="hero-intro">
                 I’m <strong>Peculiar Ogungbade</strong> — a frontend developer and creative problem-solver blending code, design and visual storytelling.
               </p>
@@ -169,11 +177,9 @@ function App() {
               </div>
               <div className="technology-stack reveal">
                 <div className="technology-heading"><span>TECHNOLOGY STACK</span><p>Tools I use and continue to develop with.</p></div>
-                <div className="technology-tags">
-                  {['HTML5', 'CSS3', 'JavaScript', 'Python', 'MySQL', 'React', 'TypeScript', 'Vite'].map((technology) => (
-                    <span className="technology-tag" key={technology}>{technology}</span>
-                  ))}
-                </div>
+                <p className="technology-tags">
+                  {['HTML5', 'CSS3', 'JavaScript', 'Python', 'MySQL', 'React', 'TypeScript', 'Vite'].join(' · ')}
+                </p>
               </div>
             </div>
           </section>
